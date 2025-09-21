@@ -1,0 +1,24 @@
+mat-card {
+    max-width: 80%;
+    margin: 2em auto;
+    text-align: center;
+}
+
+mat-card-actions {
+  display: flex;             /* já é flex, mas mantemos explícito */
+  justify-content: center;   /* CENTRALIZA */
+  gap: 8px;                  /* opcional: espaço entre botões */
+}
+
+.full-width {
+    width: 100%;
+}
+
+.min-width {
+    width: 100%;
+    min-width: 150px;
+}
+
+.form-array-error {
+    text-align: left;
+}

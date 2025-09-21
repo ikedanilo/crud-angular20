@@ -1,0 +1,61 @@
+import { Injectable } from '@angular/core';
+import { UntypedFormArray, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class FormUtilsService {
+
+  validadeAllFormFields(formGroup: UntypedFormGroup | UntypedFormArray) {
+    Object.keys(formGroup.controls).forEach(
+      field => {
+        const control = formGroup.get(field);
+
+        if (control instanceof UntypedFormControl) {
+          control.markAsTouched({ onlySelf: true }); // Se tiver formGroup ou formArray, qdo marca todos marca todos os filhos como touched / Ponto de parada
+
+        } else if (control instanceof UntypedFormGroup || control instanceof UntypedFormArray ) {
+          control.markAsTouched( { onlySelf: true } );
+          this.validadeAllFormFields(control);
+        }
+      }
+    )
+  }
+
+  getErrorMessage(formGroup: UntypedFormGroup, fieldname: string) {
+    const field = formGroup.get(fieldname) as UntypedFormControl;
+
+    return this.getErrorMessageFromField(field);
+  }
+
+  getErrorMessageFromField(field: UntypedFormControl) {
+    if (field?.hasError('required')) {
+      return 'Campo obrigatório';
+    }
+
+    if (field?.hasError('minlength')) {
+      const requiredLength: number = field.errors ? field.errors['minlength']['requiredLength'] : 5;
+      return `Tamanho mínimo precisa ser de ${requiredLength} caracteres.`;
+    }
+
+    if (field?.hasError('maxlength')) {
+      const requiredLength: number = field.errors ? field.errors['maxlength']['requiredLength'] : 5;
+      return `Tamanho máximo precisa ser de ${requiredLength} caracteres.`;
+    }
+  
+    return 'Campo inválido'
+  }
+
+  // Usado para FormArray
+  getFormArrayFieldErrorMessage(formGroup: UntypedFormGroup, formArrayName: string, fieldName: string, index: number) {
+    const formArray = formGroup.get(formArrayName) as UntypedFormArray; // forçando tipagem
+    const field = formArray.controls[index].get(fieldName) as UntypedFormControl; // forçando tipagem
+    return this.getErrorMessageFromField(field);
+  }
+
+  isFormArrayRequired(formGroup: UntypedFormGroup, formArrayName: string) {
+    const formArray = formGroup.get(formArrayName) as UntypedFormArray; // forçando tipagem
+    return !formArray.valid && formArray.hasError('required') && formArray.touched;
+  }
+  
+}

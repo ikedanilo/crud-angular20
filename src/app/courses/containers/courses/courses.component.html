@@ -1,0 +1,20 @@
+<mat-card>
+
+  <mat-toolbar style="margin-top: 5px;"><span>Cursos Disponíveis</span></mat-toolbar>
+
+  <div class="mat-elevation-z8 column-flex">
+    @if (courses$ | async; as courses) { <!-- async: automaticamente se inscreve e desinscreve do observable -->
+      <app-courses-list 
+        [courses]="courses"
+        (add)="onAdd()"
+        (edit)="onEdit($event)" 
+        (remove)="onRemove($event)"
+        >
+      </app-courses-list>
+    } @else {
+      <div class="loading-spinner">
+        <mat-spinner></mat-spinner>
+      </div>
+    }
+  </div>  
+</mat-card>
