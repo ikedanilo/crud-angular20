@@ -5,12 +5,22 @@
   <div class="mat-elevation-z8 column-flex">
     @if (courses$ | async; as courses) { <!-- async: automaticamente se inscreve e desinscreve do observable -->
       <app-courses-list 
-        [courses]="courses"
+        [courses]="courses.courses"
         (add)="onAdd()"
         (edit)="onEdit($event)" 
         (remove)="onRemove($event)"
         >
       </app-courses-list>
+
+      <mat-paginator [pageSizeOptions]="[5, 10, 15]"
+        showFirstLastButtons
+        [pageIndex]="pageIndex"
+        [pageSize]="pageSize"
+        [length]="courses.totalElements"
+        (page)="refresh($event)"
+        aria-label="Select page of periodic elements">
+      </mat-paginator>
+
     } @else {
       <div class="loading-spinner">
         <mat-spinner></mat-spinner>

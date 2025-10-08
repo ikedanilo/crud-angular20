@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { CourseModel } from '../model/course.model';
 import { delay, first, take, tap } from 'rxjs';
+import { CoursePageModel } from '../model/course-page.model';
 
 @Injectable({
   providedIn: 'root'
@@ -12,9 +13,9 @@ export class CoursesService {
   
   constructor(private httpClient: HttpClient) { }
 
-  list() {
+  list(page = 0, pageSize = 10) {
     console.log("GET list Course")
-    return this.httpClient.get<CourseModel[]>(this.API)
+    return this.httpClient.get<CoursePageModel>(this.API, { params: { page, pageSize } }) /* paginação */
       .pipe(
         first(), /* Assim que o servidor der a resposta finaliza a inscrição nessa origem de dados. Poderia usar "take(1)" também */
         // delay(1000), /* Apenas para teste */
